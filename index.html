@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="pt-br" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriela Pimel | Terapia Integrativa</title>
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Helvetica Neue", Arial, sans-serif;
+        --font-serif: "Georgia", serif;
+
+        --color-brand-beige: #f7f3f0;
+        --color-brand-gold: #d4af37;
+        --color-brand-gold-dark: #8b702a;
+        --color-brand-gold-light: rgba(212, 175, 55, 0.1);
+        --color-brand-olive: #5a5a40;
+        --color-brand-earth-dark: #4a4036;
+        --color-brand-earth-deep: #3d3630;
+        --color-brand-white: #ffffff;
+      }
+
+      @layer base {
+        body {
+          @apply bg-brand-beige text-brand-earth-dark font-sans antialiased;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-serif {
+          @apply font-serif italic font-normal;
+        }
+      }
+
+      @layer components {
+        .glass-card {
+          @apply bg-white/90 backdrop-blur-md border border-brand-earth-dark/10 shadow-sm rounded-[32px];
+        }
+
+        .social-icon-img {
+          @apply w-6 h-6 object-contain transition-transform hover:scale-110;
+        }
+
+        .sprite-sm {
+          @apply w-4 h-4;
+        }
+
+        .btn-primary {
+          @apply bg-brand-olive text-white px-7 py-3.5 rounded-full font-semibold transition-all hover:opacity-90 active:scale-95 flex items-center justify-center gap-2 uppercase text-xs tracking-widest cursor-pointer no-underline;
+        }
+
+        .btn-secondary {
+          @apply border border-brand-olive text-brand-olive px-7 py-3.5 rounded-full font-semibold transition-all hover:bg-brand-olive hover:text-white active:scale-95 flex items-center justify-center gap-2 uppercase text-xs tracking-widest cursor-pointer no-underline;
+        }
+
+        .testimonial-card {
+          @apply bg-white/60 p-6 rounded-[20px] border-l-4 border-brand-gold shadow-sm;
+        }
+
+        .pill-tag {
+          @apply inline-block px-3 py-1 bg-brand-gold/10 rounded-full text-[10px] font-bold text-brand-gold-dark uppercase tracking-widest;
+        }
+
+        .section-padding {
+          @apply py-20 px-6 md:px-12 lg:px-24;
+        }
+
+        .profile-img {
+          @apply w-full aspect-[3/4] bg-brand-beige rounded-full object-cover border border-brand-gold ring-8 ring-white shadow-xl;
+        }
+      }
+
+      /* Custom Animations */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease-out,
+          transform 0.6s ease-out;
+      }
+
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div
+      class="min-h-screen selection:bg-brand-gold-light selection:text-brand-earth-dark"
+    >
+      <!-- Header -->
+      <header
+        class="fixed top-0 left-0 right-0 z-50 glass-card mx-4 md:mx-12 mt-4 px-6 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <img
+            src="https://static-media.hotmart.com/JVI6p4FibMmiscHRzMks3W5wGBc=/140x140/smart/filters:format(webp):background_color(white)/hotmart/product_contents/2414f733-f61f-4cd7-96cc-eca30abefd93/GabiPimel.png?w=920"
+            alt="Gabriela Pimel Logo"
+            class="w-10 h-10 rounded-full object-cover border border-brand-gold/20"
+          />
+          <span
+            class="font-serif font-bold text-lg tracking-tight text-brand-earth-deep"
+            >Gabriela Pimel</span
+          >
+        </div>
+        <nav
+          class="hidden md:flex items-center gap-8 text-sm font-medium uppercase tracking-wider text-brand-earth-dark/70"
+        >
+          <a
+            href="#sobre"
+            class="hover:text-brand-gold transition-colors no-underline"
+            >Sobre</a
+          >
+          <a
+            href="#servicos"
+            class="hover:text-brand-gold transition-colors no-underline"
+            >Serviços</a
+          >
+          <a
+            href="#ebook"
+            class="hover:text-brand-gold transition-colors no-underline"
+            >E-book</a
+          >
+          <a
+            href="#contato"
+            class="hover:text-brand-gold transition-colors no-underline"
+            >Contato</a
+          >
+        </nav>
+        <a
+          href="https://wa.me/5554991871532"
+          target="_blank"
+          class="flex items-center gap-2 bg-brand-gold text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-brand-gold/90 transition-all shadow-md active:scale-95 no-underline"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Agendar
+        </a>
+      </header>
+
+      <!-- Hero Section -->
+      <section
+        class="relative min-h-screen flex items-center section-padding pt-32 overflow-hidden"
+      >
+        <div
+          class="grid lg:grid-cols-2 gap-12 items-center relative z-10 w-full"
+        >
+          <div class="flex flex-col gap-6 fade-up">
+            <div class="flex flex-col gap-2">
+              <div class="flex gap-1 text-brand-gold mb-2">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <h1
+                class="text-5xl md:text-7xl leading-[1.1] text-brand-earth-deep"
+              >
+                Pare de ser refém da sua mente e do que te aconteceu
+              </h1>
+            </div>
+
+            <p class="text-xl md:text-2xl text-brand-earth-dark/80 font-serif">
+              Transforme desafios emocionais em equilíbrio, clareza e liberdade
+              mental
+            </p>
+
+            <p class="text-lg text-brand-earth-dark/60 max-w-lg">
+              Atendimento personalizado com foco em autoconhecimento,
+              autoresponsabilidade e evolução emocional.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mt-2">
+              <span class="pill-tag">LGBTQ+ SAFE</span>
+              <span class="pill-tag">ACESSIBILIDADE</span>
+              <span class="pill-tag">ESTACIONAMENTO</span>
+            </div>
+
+            <div
+              class="flex flex-col sm:flex-row gap-4 mt-8 text-center items-center sm:items-start"
+            >
+              <a
+                href="https://wa.me/5554991871532"
+                target="_blank"
+                class="btn-primary w-full sm:w-auto"
+              >
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                Agendar sessão no WhatsApp
+              </a>
+              <a
+                href="https://wa.me/5554991871532"
+                target="_blank"
+                class="btn-secondary w-full sm:w-auto"
+              >
+                Falar com a terapeuta
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="relative lg:pl-12 fade-up"
+            style="transition-delay: 200ms"
+          >
+            <div class="profile-img overflow-hidden">
+              <img
+                src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFuu_rOSnsxXfNoN8Ds-o13HoAnjgMm1CWqSg706qcKfELdvCwETvIAuW0Q1MbUk7LoyO6353gY06DL88oMW7dNYvysq56O7uNFtwJNV-dNZ3CHLR43x4W_mnMNGADjpE23DiXyWe4QvwyA=w1080-h1080"
+                alt="Gabriela Pimel"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div
+              class="absolute top-1/2 -right-8 glass-card p-6 rounded-2xl shadow-xl flex flex-col items-center gap-1 hidden md:flex"
+            >
+              <span class="font-serif text-3xl text-brand-gold italic"
+                >500+</span
+              >
+              <span
+                class="font-sans text-[10px] font-bold uppercase tracking-widest text-brand-earth-dark/60"
+                >Vidas Transformadas</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof -->
+      <section class="section-padding bg-white relative overflow-hidden">
+        <div class="text-center mb-16 fade-up">
+          <div
+            class="flex items-center justify-center gap-2 text-brand-gold mb-4"
+          >
+            <i data-lucide="users" class="w-6 h-6"></i>
+            <span class="font-bold text-2xl">+500</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl mb-4 text-brand-earth-deep">
+            Resultados reais de transformação
+          </h2>
+          <p class="text-xl text-brand-earth-dark/60 italic">
+            Mais de 500 pessoas já transformaram suas vidas com a terapia
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="testimonial-card fade-up" style="transition-delay: 100ms">
+            <i
+              data-lucide="quote"
+              class="text-brand-gold-light mb-4 w-8 h-8 opacity-50"
+            ></i>
+            <p class="text-brand-earth-dark/80 italic mb-6">
+              “Minha experiência foi libertadora... consegui reencontrar minha
+              essência e hoje me sinto mais forte e capaz.”
+            </p>
+            <div class="flex flex-col">
+              <span
+                class="font-bold text-xs uppercase tracking-widest text-brand-earth-dark"
+                >Raiane Melo</span
+              >
+            </div>
+          </div>
+          <div class="testimonial-card fade-up" style="transition-delay: 200ms">
+            <i
+              data-lucide="quote"
+              class="text-brand-gold-light mb-4 w-8 h-8 opacity-50"
+            ></i>
+            <p class="text-brand-earth-dark/80 italic mb-6">
+              “Agora me sinto segura e confiante no processo. Tenho certeza que
+              vou vencer minhas fraquezas.”
+            </p>
+            <div class="flex flex-col">
+              <span
+                class="font-bold text-xs uppercase tracking-widest text-brand-earth-dark"
+                >Patricia Stopassola</span
+              >
+            </div>
+          </div>
+          <div class="testimonial-card fade-up" style="transition-delay: 300ms">
+            <i
+              data-lucide="quote"
+              class="text-brand-gold-light mb-4 w-8 h-8 opacity-50"
+            ></i>
+            <p class="text-brand-earth-dark/80 italic mb-6">
+              “Faço acompanhamento há 5 anos, é uma terapeuta incrível e muito
+              prática.”
+            </p>
+            <div class="flex flex-col">
+              <span
+                class="font-bold text-xs uppercase tracking-widest text-brand-earth-dark"
+                >Luana Wingert</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section
+        id="sobre"
+        class="section-padding grid lg:grid-cols-2 gap-16 items-center"
+      >
+        <div class="order-2 lg:order-1 relative fade-up">
+          <div
+            class="aspect-[4/5] bg-brand-earth-dark rounded-3xl overflow-hidden shadow-xl transform -rotate-2"
+          >
+            <img
+              src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFuu_rOSnsxXfNoN8Ds-o13HoAnjgMm1CWqSg706qcKfELdvCwETvIAuW0Q1MbUk7LoyO6353gY06DL88oMW7dNYvysq56O7uNFtwJNV-dNZ3CHLR43x4W_mnMNGADjpE23DiXyWe4QvwyA=w1080-h1080"
+              alt="Sobre Gabriela Pimel"
+              class="w-full h-full object-cover transform rotate-2"
+            />
+          </div>
+        </div>
+
+        <div
+          class="order-1 lg:order-2 flex flex-col gap-6 fade-up"
+          style="transition-delay: 200ms"
+        >
+          <h2 class="text-4xl md:text-6xl text-brand-earth-deep">
+            Quem é Gabriela Pimel
+          </h2>
+          <div
+            class="flex flex-col gap-4 text-lg text-brand-earth-dark/70 leading-relaxed"
+          >
+            <p>
+              Gabriela Pimel é terapeuta integrativa, mentora e palestrante,
+              especializada em desenvolvimento emocional e mudança de
+              comportamento.
+            </p>
+            <p>
+              Ajuda pessoas a superarem bloqueios emocionais e assumirem o
+              controle da própria vida através da autoresponsabilidade.
+            </p>
+            <p>
+              Já impactou mais de 500 pessoas com seu método prático e
+              transformador.
+            </p>
+          </div>
+          <div
+            class="mt-4 p-8 border-l-4 border-brand-gold bg-white/50 italic text-2xl font-serif text-brand-earth-dark"
+          >
+            "Pequenas decisões geram grandes resultados"
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="servicos" class="section-padding bg-white text-center">
+        <div class="fade-up mb-16">
+          <h3 class="pill-tag mb-4">Evolução Pessoal</h3>
+          <h2 class="text-4xl md:text-6xl mb-4 text-brand-earth-deep">
+            Como posso te ajudar
+          </h2>
+          <div class="w-16 h-px bg-brand-gold mx-auto"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+          <div
+            class="group p-8 border-b border-brand-earth-dark/10 hover:bg-brand-beige transition-colors flex flex-col items-start gap-4 fade-up"
+          >
+            <h3 class="text-2xl text-brand-earth-deep">Terapia Integrativa</h3>
+            <p class="text-brand-earth-dark/70 text-sm leading-relaxed">
+              Atendimento personalizado explorando diversas técnicas para
+              equilíbrio emocional.
+            </p>
+            <div
+              class="flex items-center gap-2 mt-auto text-brand-gold font-bold"
+            >
+              <span class="text-[10px] uppercase tracking-widest"
+                >Online e Presencial</span
+              >
+            </div>
+          </div>
+          <div
+            class="group p-8 border-b border-brand-earth-dark/10 hover:bg-brand-beige transition-colors flex flex-col items-start gap-4 fade-up"
+            style="transition-delay: 100ms"
+          >
+            <h3 class="text-2xl text-brand-earth-deep">
+              Mentorias Individuais
+            </h3>
+            <p class="text-brand-earth-dark/70 text-sm leading-relaxed">
+              Acompanhamento focado em metas específicas de desenvolvimento
+              pessoal.
+            </p>
+            <div
+              class="flex items-center gap-2 mt-auto text-brand-gold font-bold"
+            >
+              <span class="text-[10px] uppercase tracking-widest"
+                >Sessões agendadas</span
+              >
+            </div>
+          </div>
+          <div
+            class="group p-8 border-b border-brand-earth-dark/10 hover:bg-brand-beige transition-colors flex flex-col items-start gap-4 fade-up"
+            style="transition-delay: 200ms"
+          >
+            <h3 class="text-2xl text-brand-earth-deep">Cursos Digitais</h3>
+            <p class="text-brand-earth-dark/70 text-sm leading-relaxed">
+              Conteúdo estruturado para sua jornada de autoconhecimento.
+            </p>
+            <div
+              class="flex items-center gap-2 mt-auto text-brand-gold font-bold"
+            >
+              <span class="text-[10px] uppercase tracking-widest"
+                >Acesso Digital</span
+              >
+            </div>
+          </div>
+          <div
+            class="group p-8 border-b border-brand-earth-dark/10 hover:bg-brand-beige transition-colors flex flex-col items-start gap-4 fade-up"
+            style="transition-delay: 300ms"
+          >
+            <h3 class="text-2xl text-brand-earth-deep">Palestras</h3>
+            <p class="text-brand-earth-dark/70 text-sm leading-relaxed">
+              Eventos corporativos e abertos sobre comportamento e emoções.
+            </p>
+            <div
+              class="flex items-center gap-2 mt-auto text-brand-gold font-bold"
+            >
+              <span class="text-[10px] uppercase tracking-widest">Eventos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E-book section -->
+      <section id="ebook" class="section-padding overflow-hidden">
+        <div
+          class="bg-white rounded-[40px] p-8 md:p-16 flex flex-col lg:flex-row items-center gap-16 shadow-sm border border-brand-earth-dark/5 fade-up"
+        >
+          <div class="lg:w-1/2 flex flex-col gap-6">
+            <div
+              class="flex items-center gap-2 text-brand-gold font-bold tracking-widest uppercase text-[10px]"
+            >
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              Guia Digital
+            </div>
+            <h2 class="text-5xl md:text-6xl text-brand-earth-deep">
+              Mapa da Superação
+            </h2>
+            <p class="text-lg text-brand-earth-dark/70 leading-relaxed">
+              Guia prático para transformar sonhos em objetivos e sair da
+              estagnação.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-brand-gold"></div>
+                <span class="text-sm font-medium text-brand-earth-dark/80"
+                  >Clareza mental</span
+                >
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-brand-gold"></div>
+                <span class="text-sm font-medium text-brand-earth-dark/80"
+                  >Direção de vida</span
+                >
+              </div>
+            </div>
+            <a
+              href="https://hotmart.com/"
+              target="_blank"
+              class="btn-primary mt-8 w-full sm:w-fit no-underline"
+            >
+              Quero meu mapa da superação
+            </a>
+          </div>
+          <div class="lg:w-1/2 flex justify-center">
+            <div class="relative z-10 w-full max-w-sm">
+              <div
+                class="aspect-[3/4] bg-brand-beige rounded-2xl shadow-xl overflow-hidden border border-brand-earth-dark/10"
+              >
+                <img
+                  src="https://hotmart.s3.amazonaws.com/product_pictures/bff75ef2-a8ff-4f59-87fd-bd1044d7727f/CorretordeImoveisPostInstagramMarrom.png"
+                  alt="Ebook Mapa da Superação"
+                  class="w-full h-full object-contain bg-[#4A3228]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Differentials Section -->
+      <section class="section-padding bg-white overflow-hidden">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="flex flex-col gap-8 fade-up text-left">
+            <h2 class="text-4xl md:text-5xl text-brand-earth-deep">
+              Um espaço pensado para o seu bem-estar
+            </h2>
+            <div class="grid gap-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold"
+                >
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-medium text-brand-earth-dark/80"
+                  >Ambiente acolhedor</span
+                >
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold"
+                >
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-medium text-brand-earth-dark/80"
+                  >Espaço seguro LGBTQ+</span
+                >
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold"
+                >
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-medium text-brand-earth-dark/80"
+                  >Espaço para pessoas trans</span
+                >
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold"
+                >
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-medium text-brand-earth-dark/80"
+                  >Acessibilidade</span
+                >
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold"
+                >
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-medium text-brand-earth-dark/80"
+                  >Estacionamento</span
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            class="relative flex flex-col gap-4 fade-up"
+            style="transition-delay: 200ms"
+          >
+            <div class="grid grid-cols-2 gap-4">
+              <div
+                class="aspect-[3/4] bg-brand-beige rounded-2xl overflow-hidden mt-8 shadow-lg"
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/p/AF1QipMx5mu2RoHxDC_ISa6QgZ8u84deYB08g8jcxUeT=w1000"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div
+                class="aspect-[3/4] bg-brand-beige rounded-2xl overflow-hidden shadow-lg"
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/p/AF1QipON2XxZ-bEdYYet0tqFovnc1ChZOPcjw2FTcsno=w1000"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location Section -->
+      <section id="contato" class="section-padding bg-brand-beige relative">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+          <div class="flex flex-col gap-8 fade-up text-left">
+            <h2 class="text-4xl md:text-5xl text-brand-earth-deep">
+              Onde estamos
+            </h2>
+            <p class="text-xl text-brand-earth-dark/70">
+              Atendimento presencial em Gramado - RS e online para todo o
+              Brasil.
+            </p>
+
+            <div class="flex flex-col gap-6">
+              <div class="flex items-start gap-4">
+                <i
+                  data-lucide="map-pin"
+                  class="text-brand-gold mt-1 shrink-0 w-6 h-6"
+                ></i>
+                <div class="flex flex-col">
+                  <span class="font-bold text-lg">Endereço</span>
+                  <span class="text-brand-earth-dark/70"
+                    >Av. das Hortênsias, 2040, Centro, Gramado - RS</span
+                  >
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <i
+                  data-lucide="message-circle"
+                  class="text-brand-gold mt-1 shrink-0 w-6 h-6"
+                ></i>
+                <div class="flex flex-col">
+                  <span class="font-bold text-lg">WhatsApp</span>
+                  <span class="text-brand-earth-dark/70">54 99187-1532</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <a
+                href="https://www.instagram.com/gabipimelterapeuta/"
+                target="_blank"
+                class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:opacity-80 transition-all overflow-hidden"
+              >
+                <img
+                  src="https://png.pngtree.com/png-clipart/20190613/original/pngtree-instagram-logo-icon-png-image_3588821.jpg"
+                  alt="Instagram"
+                  class="social-icon-img"
+                />
+              </a>
+              <a
+                href="https://www.facebook.com/gabipimel/"
+                target="_blank"
+                class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:opacity-80 transition-all overflow-hidden"
+              >
+                <img
+                  src="https://z-m-static.xx.fbcdn.net/rsrc.php/yt/r/DUiOg0mJTjz.webp"
+                  alt="Facebook"
+                  class="social-icon-img"
+                />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/gabriela-pimel-7a043a34b/"
+                target="_blank"
+                class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:opacity-80 transition-all overflow-hidden"
+              >
+                <img
+                  src="https://png.pngtree.com/element_our/sm/20180524/sm_5b072d2f4f66c.jpg"
+                  alt="LinkedIn"
+                  class="social-icon-img"
+                />
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="rounded-[40px] overflow-hidden shadow-xl h-[400px] border border-brand-earth-dark/10 fade-up"
+            style="transition-delay: 200ms"
+          >
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3478.474136427387!2d-50.88056262446731!3d-29.378345775266103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9519326f2f0a8b9f%3A0x8e8e3f947f6d9006!2sAv.%20das%20Hort%C3%AAnsias%2C%202040%20-%20Centro%2C%20Gramado%20-%20RS%2C%2095670-000!5e0!3m2!1spt-BR!2sbr!4v1713886543210"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section
+        class="section-padding bg-brand-olive text-white overflow-hidden relative"
+      >
+        <div
+          class="relative z-10 max-w-4xl mx-auto text-center flex flex-col gap-8 items-center fade-up"
+        >
+          <h2 class="text-5xl md:text-7xl">Sua transformação começa agora</h2>
+          <p class="text-xl italic text-white/80">
+            Você pode continuar como está ou dar o primeiro passo para mudar sua
+            vida
+          </p>
+          <a
+            href="https://wa.me/5554991871532"
+            target="_blank"
+            class="bg-white text-brand-olive px-12 py-5 rounded-full text-lg font-bold hover:bg-brand-beige transition-all transform hover:scale-105 shadow-2xl flex items-center justify-center gap-4 mx-auto mt-8 uppercase tracking-widest no-underline"
+          >
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+            Agendar sessão WhatsApp
+          </a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        class="section-padding bg-brand-earth-dark text-brand-beige py-12"
+      >
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12"
+        >
+          <div class="flex items-center gap-3">
+            <img
+              src="https://static-media.hotmart.com/JVI6p4FibMmiscHRzMks3W5wGBc=/140x140/smart/filters:format(webp):background_color(white)/hotmart/product_contents/2414f733-f61f-4cd7-96cc-eca30abefd93/GabiPimel.png?w=920"
+              alt="Logo"
+              class="w-8 h-8 rounded-full border border-brand-gold"
+            />
+            <span class="font-serif font-bold text-2xl">Gabriela Pimel</span>
+          </div>
+          <div class="flex gap-6 opacity-80">
+            <a
+              href="https://www.instagram.com/gabipimelterapeuta/"
+              target="_blank"
+              class="hover:text-brand-gold transition-colors flex items-center gap-2 font-bold uppercase tracking-widest text-[10px] no-underline"
+            >
+              <img
+                src="https://png.pngtree.com/png-clipart/20190613/original/pngtree-instagram-logo-icon-png-image_3588821.jpg"
+                alt="Instagram"
+                class="w-4 h-4 object-contain"
+              />
+              Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/gabipimel/"
+              target="_blank"
+              class="hover:text-brand-gold transition-colors flex items-center gap-2 font-bold uppercase tracking-widest text-[10px] no-underline"
+            >
+              <img
+                src="https://z-m-static.xx.fbcdn.net/rsrc.php/yt/r/DUiOg0mJTjz.webp"
+                alt="Facebook"
+                class="w-4 h-4 object-contain"
+              />
+              Facebook
+            </a>
+            <a
+              href="https://www.linkedin.com/in/gabriela-pimel-7a043a34b/"
+              target="_blank"
+              class="hover:text-brand-gold transition-colors flex items-center gap-2 font-bold uppercase tracking-widest text-[10px] no-underline"
+            >
+              <img
+                src="https://png.pngtree.com/element_our/sm/20180524/sm_5b072d2f4f66c.jpg"
+                alt="LinkedIn"
+                class="w-4 h-4 object-contain"
+              />
+              LinkedIn
+            </a>
+          </div>
+        </div>
+        <div
+          class="border-t border-brand-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs opacity-50 uppercase tracking-widest"
+        >
+          <p>© 2024 Gabriela Pimel. Todos os direitos reservados.</p>
+          <p>Gramado - RS | Online para o Brasil</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Initialization Scripts -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Intersection Observer for fade-up animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".fade-up")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
